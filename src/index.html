@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';script-src 'unsafe-inline' 'wasm-unsafe-eval';worker-src blob:;style-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+    />
+    <title>IndexLens · SQLite 索引实验室</title>
+    <!--css-->
+  </head>
+  <body>
+    <header>
+      <strong><i>≋</i> IndexLens</strong><span>SQLite 索引实验室</span>
+      <div class="push"></div>
+      <small id="engine">SQLITE　/　WASM</small><button id="sqlout" disabled>导出 SQL</button
+      ><button id="json" disabled>实验报告 ↓</button>
+    </header>
+    <main>
+      <section class="setup">
+        <div class="line">
+          <small>01　/　EXPERIMENT</small>
+          <div class="push"></div>
+          <select id="count" aria-label="样本数">
+            <option value="10000">1 万行</option>
+            <option value="50000">5 万行</option>
+            <option value="100000">10 万行</option>
+          </select>
+        </div>
+        <h1>对照实验</h1>
+        <div id="recipes"></div>
+        <div class="editor">
+          <div class="line">
+            <b>query.sql</b>
+            <div class="push"></div>
+            <small>只读 · SELECT</small>
+          </div>
+          <textarea id="sql" spellcheck="false" autocomplete="off" aria-label="SQL 查询"></textarea>
+        </div>
+        <p class="caption">单条 SELECT，最多返回 500 行。表名 events，列名见下方。</p>
+        <div class="line">
+          <h2>候选索引</h2>
+          <div class="push"></div>
+          <button id="empty">清空</button>
+        </div>
+        <div id="columns"></div>
+        <code id="ddl"></code>
+        <div id="controls">
+          <button id="run">▶　运行对照　 Ctrl + Enter</button><button id="stop" disabled>停止</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="result">
+        <small>02　/　QUERY PLAN</small>
+        <div id="screen" aria-live="polite"></div>
+        <div class="caption">
+          固定数据生成规则，两个独立内存库。预热后交替测量 9
+          轮，每轮取重复执行的平均耗时，再取中位数。包含准备语句、执行与读取结果的成本，建索引耗时另计。浏览器负载会影响数字。
+        </div>
+      </section>
+    </main>
+    <!--app-->
+  </body>
+</html>
